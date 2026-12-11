@@ -12,6 +12,10 @@ Single-file HTML5 canvas game (`index.html`) plus sound files in `snd/`. No buil
 - Push ability with per-character cooldowns, ice blocks with physics, flying heads, events (pile-up, low gravity, panic, bomb rain)
 - Full round **replay** (deterministic re-simulation): timeline, explosion markers, speed, 4 camera modes, zoom and pan, fullscreen
 - Meme scream sound effects on funny moments
+- **Quick mode** (about 1.5 minutes, sudden death at 70 s) or **Full round**, with instant Play Again
+- **Hat locker**: 20 hats, unlocked by total score; best score per mode (saved in the browser)
+- **Pause** (Esc / P / pause button) and **Settings**: volume, meme screams, screen shake, tutorial tips, touch button size
+- Tutorial tips during the first 3 rounds
 - Touch controls on phones and tablets, keyboard on desktop
 
 ## Controls
@@ -23,10 +27,14 @@ Single-file HTML5 canvas game (`index.html`) plus sound files in `snd/`. No buil
 | Dash | Shift / K | lightning button |
 | Push | E / F / J | hand button |
 | Zoom | + / - / mouse wheel | pinch, or zoom buttons |
+| Pause | Esc / P | pause button |
+| Play again (game over) | Enter / R | Play Again button |
 
 ## Embedding (Rezona / iframe / WebView)
 
 The game fits whatever size its frame has, in any aspect ratio (tall, wide, short or narrow). It listens to `resize`, `orientationchange`, `visualViewport` and `ResizeObserver`, and also re-checks the size every few frames for WebViews that never send resize events. A collapsed or hidden frame is ignored until it has a real size again. On small frames the menus, HUD, touch buttons and replay bar scale down automatically.
+
+Progress and settings are stored in `localStorage` (keys starting with `sb_`); if storage is blocked the game still runs, it just doesn't remember. The game also auto-pauses when the page is hidden.
 
 It needs no popups, no parent page access and no Fullscreen API (the replay "full screen" button falls back to hiding all UI when the host blocks fullscreen). Audio starts after the first tap, and pauses when the page is hidden.
 
