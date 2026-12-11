@@ -12,6 +12,7 @@ Single-file HTML5 canvas game (`index.html`) plus sound files in `snd/`. No buil
 - Push ability with per-character cooldowns, ice blocks with physics, flying heads, events (pile-up, low gravity, panic, bomb rain)
 - Full round **replay** (deterministic re-simulation): timeline, explosion markers, speed, 4 camera modes, zoom and pan, fullscreen
 - Meme scream sound effects on funny moments
+- Verlet ragdolls when pushed or blasted (bots and player), ragdoll corpses, big explosion effects, color splatter in each stickman's own color (can be turned off in Settings)
 - **Quick mode** (about 1.5 minutes, sudden death at 70 s) or **Full round**, with instant Play Again
 - **Hat locker**: 20 hats, unlocked by total score; best score per mode (saved in the browser)
 - **Pause** (Esc / P / pause button) and **Settings**: volume, meme screams, screen shake, tutorial tips, touch button size
